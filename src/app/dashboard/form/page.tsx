@@ -1,10 +1,12 @@
-'use client'
+"use client"
 
-import { z } from 'zod'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
-
-import { Button } from '@/components/ui/button'
+import { zodResolver } from "@hookform/resolvers/zod"
+import { CalendarIcon } from "@radix-ui/react-icons"
+import { format } from "date-fns"
+import { useForm } from "react-hook-form"
+import { z } from "zod"
+import { Button } from "@/components/ui/button"
+import { Calendar } from "@/components/ui/calendar"
 import {
   Form,
   FormControl,
@@ -12,53 +14,54 @@ import {
   FormField,
   FormItem,
   FormLabel,
-  FormMessage,
-} from '@/components/ui/form'
-import { Input } from '@/components/ui/input'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { Calendar } from '@/components/ui/calendar'
+  FormMessage
+} from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
 import {
   Popover,
-  PopoverTrigger,
   PopoverContent,
-} from '@/components/ui/popover'
-import { cn } from '@/lib/utils'
-import { format } from 'date-fns'
-import { CalendarIcon } from '@radix-ui/react-icons'
-import { Switch } from '@/components/ui/switch'
+  PopoverTrigger
+} from "@/components/ui/popover"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { Switch } from "@/components/ui/switch"
+import { cn } from "@/lib/utils"
 
 const formSchema = z
   .object({
     username: z.string().min(2).max(50),
     email: z.string().email(),
-    gender: z.enum(['male', 'female', 'otro'], {
-      message: 'Seleccione un valor',
+    gender: z.enum(["male", "female", "otro"], {
+      message: "Seleccione un valor"
     }),
     dateOfBirth: z
       .date({
-        required_error: 'La fecha de nacimiento es requerida',
+        error: "La fecha de nacimiento es requerida"
       })
       .default(() => new Date()),
-    marketingEmails: z.boolean().default(false),
+    marketingEmails: z.boolean().default(false)
   })
   .refine((data) => data.marketingEmails === true, {
-    message: 'Debe aceptar recibir correos de marketing',
-    path: ['marketingEmails'],
+    message: "Debe aceptar recibir correos de marketing",
+    path: ["marketingEmails"]
   })
 
 export default function FormPage() {
   // 1. Define your form.
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<
+    z.input<typeof formSchema>,
+    unknown,
+    z.output<typeof formSchema>
+  >({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      username: '',
-      email: '',
-      gender: 'male',
-      marketingEmails: false,
-    },
+      username: "",
+      email: "",
+      gender: "male",
+      marketingEmails: false
+    }
   })
   // 2. Define a submit handler.
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  function onSubmit(values: z.output<typeof formSchema>) {
     console.log(values)
   }
   return (
@@ -66,7 +69,7 @@ export default function FormPage() {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit)}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-4"
+          className="grid grid-cols-1 gap-4 sm:grid-cols-2"
         >
           <FormField
             control={form.control}
@@ -75,7 +78,10 @@ export default function FormPage() {
               <FormItem>
                 <FormLabel>Username</FormLabel>
                 <FormControl>
-                  <Input placeholder="shadcn" {...field} />
+                  <Input
+                    placeholder="shadcn"
+                    {...field}
+                  />
                 </FormControl>
                 <FormDescription>
                   This is your public display name.
@@ -91,7 +97,10 @@ export default function FormPage() {
               <FormItem>
                 <FormLabel>Email</FormLabel>
                 <FormControl>
-                  <Input placeholder="email" {...field} />
+                  <Input
+                    placeholder="email"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -147,14 +156,14 @@ export default function FormPage() {
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button
-                        variant={'outline'}
+                        variant={"outline"}
                         className={cn(
-                          'w-[240px] pl-3 text-left font-normal',
-                          !field.value && 'text-muted-foreground'
+                          "w-[240px] pl-3 text-left font-normal",
+                          !field.value && "text-muted-foreground"
                         )}
                       >
                         {field.value ? (
-                          format(field.value, 'PPP')
+                          format(field.value, "PPP")
                         ) : (
                           <span>Pick a date</span>
                         )}
@@ -162,15 +171,18 @@ export default function FormPage() {
                       </Button>
                     </FormControl>
                   </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
+                  <PopoverContent
+                    className="w-auto p-0"
+                    align="start"
+                  >
                     <Calendar
                       mode="single"
                       selected={field.value}
                       onSelect={field.onChange}
                       disabled={(date) =>
-                        date > new Date() || date < new Date('1900-01-01')
+                        date > new Date() || date < new Date("1900-01-01")
                       }
-                      initialFocus
+                      autoFocus
                     />
                   </PopoverContent>
                 </Popover>
@@ -186,7 +198,7 @@ export default function FormPage() {
             control={form.control}
             name="marketingEmails"
             render={({ field }) => (
-              <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4 col-span-1 sm:col-span-2">
+              <FormItem className="col-span-1 flex flex-row items-center justify-between rounded-lg border p-4 sm:col-span-2">
                 <div className="space-y-0.5">
                   <FormLabel className="text-base">Marketing emails</FormLabel>
                   <FormDescription>

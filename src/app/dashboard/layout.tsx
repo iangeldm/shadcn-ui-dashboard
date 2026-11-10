@@ -1,43 +1,43 @@
-import Link from 'next/link'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import Link from "next/link"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 const links = [
-  { name: 'accordion', href: 'accordion' },
-  { name: 'alert', href: 'alert' },
-  { name: 'button', href: 'button' },
-  { name: 'alert-dialog', href: 'alert-dialog' },
-  { name: 'dialog', href: 'dialog' },
-  { name: 'badge', href: 'badge' },
-  { name: 'calendar', href: 'calendar' },
-  { name: 'avatar', href: 'avatar' },
-  { name: 'card', href: 'card' },
-  { name: 'carousel', href: 'carousel' },
-  { name: 'checkbox', href: 'checkbox' },
-  { name: 'command', href: 'command' },
-  { name: 'combobox', href: 'combobox' },
-  { name: 'context menu', href: 'context-menu' },
-  { name: 'menu bar', href: 'menu-bar' },
-  { name: 'input OTP', href: 'input-otp' },
-  { name: 'progress', href: 'progress' },
-  { name: 'sheet', href: 'sheet' },
-  { name: 'skeleton', href: 'skeleton' },
-  { name: 'slider', href: 'slider' },
-  { name: 'sonner', href: 'sonner' },
-  { name: 'toast', href: 'toast' },
-  { name: 'tabs', href: 'tabs' },
-  { name: 'data table', href: 'data-table' },
-  { name: 'form', href: 'form' },
-  { name: 'theme', href: 'theme' },
+  { name: "accordion", href: "accordion" },
+  { name: "alert", href: "alert" },
+  { name: "button", href: "button" },
+  { name: "alert-dialog", href: "alert-dialog" },
+  { name: "dialog", href: "dialog" },
+  { name: "badge", href: "badge" },
+  { name: "calendar", href: "calendar" },
+  { name: "avatar", href: "avatar" },
+  { name: "card", href: "card" },
+  { name: "carousel", href: "carousel" },
+  { name: "checkbox", href: "checkbox" },
+  { name: "command", href: "command" },
+  { name: "combobox", href: "combobox" },
+  { name: "context menu", href: "context-menu" },
+  { name: "menu bar", href: "menu-bar" },
+  { name: "input OTP", href: "input-otp" },
+  { name: "progress", href: "progress" },
+  { name: "sheet", href: "sheet" },
+  { name: "skeleton", href: "skeleton" },
+  { name: "slider", href: "slider" },
+  { name: "sonner", href: "sonner" },
+  { name: "toast", href: "toast" },
+  { name: "tabs", href: "tabs" },
+  { name: "data table", href: "data-table" },
+  { name: "form", href: "form" },
+  { name: "theme", href: "theme" }
 ].sort((a, b) => a.name.localeCompare(b.name))
 
 export default function DashboardLayout({
-  children,
+  children
 }: {
   children: React.ReactNode
 }) {
   return (
     <>
-      <nav className="bg-white border-b border-gray-200 fixed z-30 w-full dark:bg-slate-950 dark:border-slate-700">
+      <nav className="fixed z-30 w-full border-b border-gray-200 bg-white dark:border-slate-700 dark:bg-slate-950">
         <div className="px-3 py-3 lg:px-5 lg:pl-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center justify-start">
@@ -45,11 +45,11 @@ export default function DashboardLayout({
                 id="toggleSidebarMobile"
                 aria-expanded="true"
                 aria-controls="sidebar"
-                className="lg:hidden mr-2 text-gray-600 hover:text-gray-900 cursor-pointer p-2 hover:bg-gray-100 focus:bg-gray-100 focus:ring-2 focus:ring-gray-100 rounded"
+                className="mr-2 cursor-pointer rounded p-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus:bg-gray-100 focus:ring-2 focus:ring-gray-100 lg:hidden"
               >
                 <svg
                   id="toggleSidebarMobileHamburger"
-                  className="w-6 h-6"
+                  className="h-6 w-6"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                   xmlns="http://www.w3.org/2000/svg"
@@ -62,7 +62,7 @@ export default function DashboardLayout({
                 </svg>
                 <svg
                   id="toggleSidebarMobileClose"
-                  className="w-6 h-6 hidden"
+                  className="hidden h-6 w-6"
                   fill="currentColor"
                   viewBox="0 0 20 20"
                   xmlns="http://www.w3.org/2000/svg"
@@ -76,7 +76,7 @@ export default function DashboardLayout({
               </button>
               <a
                 href="#"
-                className="text-xl font-bold flex items-center lg:ml-2.5"
+                className="flex items-center text-xl font-bold lg:ml-2.5"
               >
                 {/* Logo */}
                 <svg
@@ -84,7 +84,11 @@ export default function DashboardLayout({
                   viewBox="0 0 256 256"
                   className="h-6 w-6"
                 >
-                  <rect width="256" height="256" fill="none"></rect>
+                  <rect
+                    width="256"
+                    height="256"
+                    fill="none"
+                  ></rect>
                   <line
                     x1="208"
                     y1="128"
@@ -108,8 +112,8 @@ export default function DashboardLayout({
                     strokeWidth="16"
                   ></line>
                 </svg>
-                <span className="self-center whitespace-nowrap ml-2">
-                  {' '}
+                <span className="ml-2 self-center whitespace-nowrap">
+                  {" "}
                   Shadcn/ui
                 </span>
               </a>
@@ -123,21 +127,21 @@ export default function DashboardLayout({
           </div>
         </div>
       </nav>
-      <div className="flex overflow-hidden bg-white dark:bg-slate-950 pt-16">
+      <div className="flex overflow-hidden bg-white pt-16 dark:bg-slate-950">
         <aside
           id="sidebar"
-          className="fixed hidden z-20 h-full top-0 left-0 pt-16 lg:flex flex-shrink-0 flex-col w-64 transition-width duration-75"
+          className="transition-width fixed left-0 top-0 z-20 hidden h-full w-64 flex-shrink-0 flex-col pt-16 duration-75 lg:flex"
           aria-label="Sidebar"
         >
-          <div className="relative flex-1 flex flex-col min-h-0 borderR border-gray-200 bg-white dark:bg-slate-950 dark:border-gray-700 pt-0">
-            <div className="flex-1 flex flex-col pt-5 pb-4 overflow-y-auto">
-              <div className="flex-1 px-3 bg-white dark:bg-slate-950 divide-y space-y-1">
+          <div className="borderR relative flex min-h-0 flex-1 flex-col border-gray-200 bg-white pt-0 dark:border-gray-700 dark:bg-slate-950">
+            <div className="flex flex-1 flex-col overflow-y-auto pb-4 pt-5">
+              <div className="flex-1 space-y-1 divide-y bg-white px-3 dark:bg-slate-950">
                 <ul className="space-y-2 pb-2">
                   {links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-base capitalize text-gray-900 font-normal rounded-lg flex items-center p-2 hover:bg-gray-100 group dark:bg-slate-950 dark:hover:bg-slate-800 dark:text-slate-300"
+                        className="group flex items-center rounded-lg p-2 text-base font-normal capitalize text-gray-900 hover:bg-gray-100 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800"
                       >
                         <span className="ml-3">{link.name}</span>
                       </Link>
@@ -149,29 +153,29 @@ export default function DashboardLayout({
           </div>
         </aside>
         <div
-          className="bg-gray-900 opacity-50 hidden fixed inset-0 z-10"
+          className="fixed inset-0 z-10 hidden bg-gray-900 opacity-50"
           id="sidebarBackdrop"
         ></div>
         <div
           id="main-content"
-          className="h-full w-full bg-gray-50 dark:bg-black relative overflow-y-auto lg:ml-64"
+          className="relative h-full w-full overflow-y-auto bg-gray-50 dark:bg-black lg:ml-64"
         >
           <main>
-            <div className="pt-6 px-4">
-              <div className="w-full min-h-[calc(100vh-230px)]">
-                <div className="bg-white dark:bg-slate-950 shadow rounded-lg p-4 sm:p-6 xl:p-8">
+            <div className="px-4 pt-6">
+              <div className="min-h-[calc(100vh-230px)] w-full">
+                <div className="rounded-lg bg-white p-4 shadow dark:bg-slate-950 sm:p-6 xl:p-8">
                   {children}
                 </div>
               </div>
             </div>
           </main>
 
-          <footer className="bg-white dark:bg-slate-950 md:flex md:items-center md:justify-between shadow rounded-lg p-4 md:p-6 xl:p-8 my-6 mx-4 print:hidden">
-            <ul className="flex items-center flex-wrap mb-6 md:mb-0">
+          <footer className="mx-4 my-6 rounded-lg bg-white p-4 shadow dark:bg-slate-950 md:flex md:items-center md:justify-between md:p-6 xl:p-8 print:hidden">
+            <ul className="mb-6 flex flex-wrap items-center md:mb-0">
               <li>
                 <a
                   href="#"
-                  className="text-sm font-normal text-gray-500 hover:underline mr-4 md:mr-6"
+                  className="mr-4 text-sm font-normal text-gray-500 hover:underline md:mr-6"
                 >
                   Terms and conditions
                 </a>
@@ -179,7 +183,7 @@ export default function DashboardLayout({
               <li>
                 <a
                   href="#"
-                  className="text-sm font-normal text-gray-500 hover:underline mr-4 md:mr-6"
+                  className="mr-4 text-sm font-normal text-gray-500 hover:underline md:mr-6"
                 >
                   Privacy Policy
                 </a>
@@ -187,7 +191,7 @@ export default function DashboardLayout({
               <li>
                 <a
                   href="#"
-                  className="text-sm font-normal text-gray-500 hover:underline mr-4 md:mr-6"
+                  className="mr-4 text-sm font-normal text-gray-500 hover:underline md:mr-6"
                 >
                   Licensing
                 </a>
@@ -195,7 +199,7 @@ export default function DashboardLayout({
               <li>
                 <a
                   href="#"
-                  className="text-sm font-normal text-gray-500 hover:underline mr-4 md:mr-6"
+                  className="mr-4 text-sm font-normal text-gray-500 hover:underline md:mr-6"
                 >
                   Cookie Policy
                 </a>
@@ -209,8 +213,11 @@ export default function DashboardLayout({
                 </a>
               </li>
             </ul>
-            <div className="flex sm:justify-center space-x-6">
-              <a href="#" className="text-gray-500 hover:text-gray-900">
+            <div className="flex space-x-6 sm:justify-center">
+              <a
+                href="#"
+                className="text-gray-500 hover:text-gray-900"
+              >
                 <svg
                   className="h-5 w-5"
                   fill="currentColor"
@@ -224,7 +231,10 @@ export default function DashboardLayout({
                   />
                 </svg>
               </a>
-              <a href="#" className="text-gray-500 hover:text-gray-900">
+              <a
+                href="#"
+                className="text-gray-500 hover:text-gray-900"
+              >
                 <svg
                   className="h-5 w-5"
                   fill="currentColor"
@@ -238,7 +248,10 @@ export default function DashboardLayout({
                   />
                 </svg>
               </a>
-              <a href="#" className="text-gray-500 hover:text-gray-900">
+              <a
+                href="#"
+                className="text-gray-500 hover:text-gray-900"
+              >
                 <svg
                   className="h-5 w-5"
                   fill="currentColor"
@@ -248,7 +261,10 @@ export default function DashboardLayout({
                   <path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.713v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" />
                 </svg>
               </a>
-              <a href="#" className="text-gray-500 hover:text-gray-900">
+              <a
+                href="#"
+                className="text-gray-500 hover:text-gray-900"
+              >
                 <svg
                   className="h-5 w-5"
                   fill="currentColor"
@@ -262,7 +278,10 @@ export default function DashboardLayout({
                   />
                 </svg>
               </a>
-              <a href="#" className="text-gray-500 hover:text-gray-900">
+              <a
+                href="#"
+                className="text-gray-500 hover:text-gray-900"
+              >
                 <svg
                   className="h-5 w-5"
                   fill="currentColor"
@@ -278,9 +297,13 @@ export default function DashboardLayout({
               </a>
             </div>
           </footer>
-          <p className="text-center text-sm text-gray-500 my-10">
-            &copy; 2019-{new Date().getFullYear()}{' '}
-            <a href="#" className="hover:underline" target="_blank">
+          <p className="my-10 text-center text-sm text-gray-500">
+            &copy; 2019-{new Date().getFullYear()}{" "}
+            <a
+              href="#"
+              className="hover:underline"
+              target="_blank"
+            >
               Themesberg
             </a>
             . All rights reserved.

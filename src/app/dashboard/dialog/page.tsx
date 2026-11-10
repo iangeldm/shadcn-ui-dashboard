@@ -1,8 +1,7 @@
-'use client'
+"use client"
 
-import { CopyIcon } from '@radix-ui/react-icons'
-
-import { Button } from '@/components/ui/button'
+import { CopyIcon } from "@radix-ui/react-icons"
+import { Button } from "@/components/ui/button"
 import {
   Dialog,
   DialogClose,
@@ -11,10 +10,10 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
-} from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
+  DialogTrigger
+} from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 
 export default function DialogPage() {
   return (
@@ -32,7 +31,10 @@ export default function DialogPage() {
           </DialogHeader>
           <div className="flex items-center space-x-2">
             <div className="grid flex-1 gap-2">
-              <Label htmlFor="link" className="sr-only">
+              <Label
+                htmlFor="link"
+                className="sr-only"
+              >
                 Link
               </Label>
               <Input
@@ -41,12 +43,16 @@ export default function DialogPage() {
                 readOnly
               />
             </div>
-            <Button type="submit" size="sm" className="px-3">
+            <Button
+              type="submit"
+              size="sm"
+              className="px-3"
+            >
               <span className="sr-only">Copy</span>
               <CopyIcon
                 onClick={() =>
                   navigator.clipboard.writeText(
-                    'https://ui.shadcn.com/docs/installation'
+                    "https://ui.shadcn.com/docs/installation"
                   )
                 }
                 className="h-4 w-4"
@@ -55,7 +61,10 @@ export default function DialogPage() {
           </div>
           <DialogFooter className="sm:justify-start">
             <DialogClose asChild>
-              <Button type="button" variant="secondary">
+              <Button
+                type="button"
+                variant="secondary"
+              >
                 Close
               </Button>
             </DialogClose>

@@ -1,21 +1,21 @@
-'use client'
+"use client"
 
-import { Calendar } from '@/components/ui/calendar'
-import * as React from 'react'
+import * as React from "react"
+import { Calendar } from "@/components/ui/calendar"
 
 export default function CalendarPage() {
   const [date, setDate] = React.useState<Date | undefined>(new Date())
   const [multipleDate, setMultipleDate] = React.useState<Date[] | undefined>([])
 
-  const smallDate = date?.toLocaleDateString('es-ES', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
+  const smallDate = date?.toLocaleDateString("es-ES", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: "numeric"
   })
 
   return (
-    <div className="flex sm:flex-wrap sm:flex-row flex-col gap-3">
+    <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
       <Calendar
         mode="single"
         selected={date}

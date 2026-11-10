@@ -1,28 +1,31 @@
-'use client'
+"use client"
 
-import { Card, CardContent } from '@/components/ui/card'
+import { Card, CardContent } from "@/components/ui/card"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel'
+  CarouselPrevious
+} from "@/components/ui/carousel"
 
 export default function CarouselPage() {
   return (
-    <div className="w-full flex justify-center">
+    <div className="flex w-full justify-center">
       <Carousel
         className="w-full max-w-xs"
         autoplay={1000}
         opts={{
-          loop: true,
+          loop: true
         }}
         // plugins={}
       >
         <CarouselContent>
           {Array.from({ length: 5 }).map((_, index) => (
-            <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+            <CarouselItem
+              key={index}
+              className="md:basis-1/2 lg:basis-1/3"
+            >
               <div className="p-1">
                 <Card>
                   <CardContent className="flex aspect-square items-center justify-center p-6">
@@ -33,8 +36,8 @@ export default function CarouselPage() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="hidden sm:flex justify-center items-center" />
-        <CarouselNext className="hidden sm:flex justify-center items-center" />
+        <CarouselPrevious className="hidden items-center justify-center sm:flex" />
+        <CarouselNext className="hidden items-center justify-center sm:flex" />
       </Carousel>
     </div>
   )

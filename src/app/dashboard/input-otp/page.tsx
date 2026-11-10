@@ -1,17 +1,17 @@
-'use client'
+"use client"
 
-import * as React from 'react'
+import * as React from "react"
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
-  InputOTPSlot,
-} from '@/components/ui/input-otp'
+  InputOTPSlot
+} from "@/components/ui/input-otp"
 
 export default function InputOTPPage() {
-  const [value, setValue] = React.useState('')
+  const [value, setValue] = React.useState("")
   return (
-    <div className="flex flex-col justify-center items-center h-[250px]">
+    <div className="flex h-[250px] flex-col items-center justify-center">
       <InputOTP
         maxLength={6}
         value={value}

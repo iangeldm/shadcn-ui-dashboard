@@ -1,4 +1,4 @@
-'use client'
+"use client"
 
 import {
   Menubar,
@@ -13,8 +13,8 @@ import {
   MenubarSub,
   MenubarSubContent,
   MenubarSubTrigger,
-  MenubarTrigger,
-} from '@/components/ui/menubar'
+  MenubarTrigger
+} from "@/components/ui/menubar"
 
 export default function MenuBarPage() {
   return (
@@ -88,7 +88,10 @@ export default function MenuBarPage() {
             <MenubarItem inset>
               Reload <MenubarShortcut>⌘R</MenubarShortcut>
             </MenubarItem>
-            <MenubarItem disabled inset>
+            <MenubarItem
+              disabled
+              inset
+            >
               Force Reload <MenubarShortcut>⇧⌘R</MenubarShortcut>
             </MenubarItem>
             <MenubarSeparator />
@@ -113,7 +116,7 @@ export default function MenuBarPage() {
         </MenubarMenu>
       </Menubar>
 
-      <h1 className="text-3xl mt-5">Productos</h1>
+      <h1 className="mt-5 text-3xl">Productos</h1>
       <p>
         Lorem ipsum, dolor sit amet consectetur adipisicing elit. Velit rerum
         eaque iste aspernatur quo nesciunt distinctio soluta ipsum impedit

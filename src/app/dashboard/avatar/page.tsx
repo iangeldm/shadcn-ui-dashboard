@@ -1,8 +1,8 @@
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 
 export default function AvatarPage() {
   return (
-    <div className="h-[500px] flex justify-center items-center">
+    <div className="flex h-[500px] items-center justify-center">
       <Avatar>
         <AvatarImage src="https://github.com/iangelmanuel.png" />
         <AvatarFallback>CN</AvatarFallback>

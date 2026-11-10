@@ -1,7 +1,7 @@
-'use client'
+"use client"
 
-import { toast } from 'sonner'
-import { Button } from '@/components/ui/button'
+import { toast } from "sonner"
+import { Button } from "@/components/ui/button"
 
 export default function SonnerPage() {
   return (
@@ -9,12 +9,12 @@ export default function SonnerPage() {
       <Button
         variant="outline"
         onClick={() =>
-          toast('Event has been created', {
-            description: 'Sunday, December 03, 2023 at 9:00 AM',
+          toast("Event has been created", {
+            description: "Sunday, December 03, 2023 at 9:00 AM",
             action: {
-              label: 'Undo',
-              onClick: () => console.log('Undo'),
-            },
+              label: "Undo",
+              onClick: () => console.log("Undo")
+            }
           })
         }
       >
@@ -24,14 +24,14 @@ export default function SonnerPage() {
       <Button
         variant="outline"
         onClick={() =>
-          toast.success('Event has been created', {
+          toast.success("Event has been created", {
             duration: 5000,
-            position: 'top-right',
-            description: 'Sunday, December 03, 2023 at 9:00 AM',
+            position: "top-right",
+            description: "Sunday, December 03, 2023 at 9:00 AM",
             action: {
-              label: 'Undo',
-              onClick: () => console.log('Undo'),
-            },
+              label: "Undo",
+              onClick: () => console.log("Undo")
+            }
           })
         }
       >

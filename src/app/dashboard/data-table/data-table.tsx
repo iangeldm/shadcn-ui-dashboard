@@ -1,26 +1,21 @@
-'use client'
+"use client"
 
-import React from 'react'
+import React from "react"
 import {
   ColumnDef,
   ColumnFiltersState,
   SortingState,
   flexRender,
-  getCoreRowModel,
-  getFilteredRowModel,
-  getPaginationRowModel,
-  getSortedRowModel,
-  useReactTable,
-  VisibilityState,
-} from '@tanstack/react-table'
+  useTable
+} from "@tanstack/react-table"
+import { Button } from "@/components/ui/button"
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table'
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuTrigger
+} from "@/components/ui/dropdown-menu"
+import { Input } from "@/components/ui/input"
 import {
   Select,
   SelectContent,
@@ -28,54 +23,50 @@ import {
   SelectItem,
   SelectLabel,
   SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select'
+  SelectValue
+} from "@/components/ui/select"
 import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Payment } from '@/data/payments.data'
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow
+} from "@/components/ui/table"
+import { Payment } from "@/data/payments.data"
+import { paymentsTableFeatures } from "./table-features"
 
-interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[]
-  data: TData[]
+interface DataTableProps {
+  columns: ColumnDef<typeof paymentsTableFeatures, Payment>[]
+  data: Payment[]
 }
 
-export function DataTable<TData, TValue>({
-  columns,
-  data,
-}: DataTableProps<TData, TValue>) {
+export function DataTable({ columns, data }: DataTableProps) {
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   )
-  const [selectStatus, setSelectStatus] = React.useState('all')
-  const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>({})
+  const [selectStatus, setSelectStatus] = React.useState("all")
+  const [columnVisibility, setColumnVisibility] = React.useState<
+    Record<string, boolean>
+  >({})
   const [rowSelection, setRowSelection] = React.useState({})
   const isDeleteVisible = Object.keys(rowSelection).length > 0
 
-  const table = useReactTable({
+  const table = useTable({
+    features: paymentsTableFeatures,
     data,
     columns,
-    getCoreRowModel: getCoreRowModel(),
-    getPaginationRowModel: getPaginationRowModel(),
     onSortingChange: setSorting,
-    getSortedRowModel: getSortedRowModel(),
     onColumnFiltersChange: setColumnFilters,
-    getFilteredRowModel: getFilteredRowModel(),
     onColumnVisibilityChange: setColumnVisibility,
     onRowSelectionChange: setRowSelection,
     state: {
       sorting,
       columnFilters,
       columnVisibility,
-      rowSelection,
-    },
+      rowSelection
+    }
   })
 
   return (
@@ -83,11 +74,11 @@ export function DataTable<TData, TValue>({
       <div className="flex items-center justify-between py-4">
         <Input
           placeholder="Filter anything..."
-          value={(table.getColumn('email')?.getFilterValue() as string) ?? ''}
+          value={(table.getColumn("email")?.getFilterValue() as string) ?? ""}
           onChange={(event) => {
-            setSelectStatus('all')
-            table.getColumn('status')?.setFilterValue(undefined)
-            table.getColumn('email')?.setFilterValue(event.target.value)
+            setSelectStatus("all")
+            table.getColumn("status")?.setFilterValue(undefined)
+            table.getColumn("email")?.setFilterValue(event.target.value)
           }}
           className="max-w-sm"
         />
@@ -95,16 +86,16 @@ export function DataTable<TData, TValue>({
         <Select
           value={selectStatus}
           onValueChange={(value) => {
-            if (value === 'all') {
-              table.getColumn('status')?.setFilterValue(undefined)
-              setSelectStatus('all')
+            if (value === "all") {
+              table.getColumn("status")?.setFilterValue(undefined)
+              setSelectStatus("all")
               return
             }
             setSelectStatus(value)
-            table.getColumn('status')?.setFilterValue(value)
+            table.getColumn("status")?.setFilterValue(value)
           }}
         >
-          <SelectTrigger className="w-[180px] ml-2">
+          <SelectTrigger className="ml-2 w-[180px]">
             <SelectValue placeholder="Status - All" />
           </SelectTrigger>
           <SelectContent>
@@ -136,7 +127,10 @@ export function DataTable<TData, TValue>({
 
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="outline" className="ml-auto">
+            <Button
+              variant="outline"
+              className="ml-auto"
+            >
               Columns
             </Button>
           </DropdownMenuTrigger>
@@ -144,7 +138,7 @@ export function DataTable<TData, TValue>({
             {table
               .getAllColumns()
               .filter((column) => column.getCanHide())
-              .filter((column) => column.id !== 'actions')
+              .filter((column) => column.id !== "actions")
               .map((column) => {
                 return (
                   <DropdownMenuCheckboxItem
@@ -188,7 +182,7 @@ export function DataTable<TData, TValue>({
               table.getRowModel().rows.map((row) => (
                 <TableRow
                   key={row.id}
-                  data-state={row.getIsSelected() && 'selected'}
+                  data-state={row.getIsSelected() && "selected"}
                 >
                   {row.getVisibleCells().map((cell) => (
                     <TableCell key={cell.id}>
@@ -213,13 +207,13 @@ export function DataTable<TData, TValue>({
           </TableBody>
         </Table>
 
-        <div className="space-y-2 py-4 mx-2 flex justify-between items-center">
+        <div className="mx-2 flex items-center justify-between space-y-2 py-4">
           <div className="flex-1 text-sm text-muted-foreground">
-            {table.getFilteredSelectedRowModel().rows.length} of{' '}
+            {table.getFilteredSelectedRowModel().rows.length} of{" "}
             {table.getFilteredRowModel().rows.length} row(s) selected.
           </div>
 
-          <div className="flex items-center gap-2 justify-end">
+          <div className="flex items-center justify-end gap-2">
             <Button
               variant="outline"
               size="sm"
@@ -240,7 +234,7 @@ export function DataTable<TData, TValue>({
         </div>
 
         <Select onValueChange={(value) => table.setPageSize(Number(value))}>
-          <SelectTrigger className="w-[180px] m-2">
+          <SelectTrigger className="m-2 w-[180px]">
             <SelectValue placeholder="10 Rows" />
           </SelectTrigger>
 

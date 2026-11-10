@@ -11,8 +11,8 @@ import {
   ContextMenuSub,
   ContextMenuSubContent,
   ContextMenuSubTrigger,
-  ContextMenuTrigger,
-} from '@/components/ui/context-menu'
+  ContextMenuTrigger
+} from "@/components/ui/context-menu"
 
 export default function ContextMenuPage() {
   return (
@@ -26,7 +26,10 @@ export default function ContextMenuPage() {
             Back
             <ContextMenuShortcut>⌘[</ContextMenuShortcut>
           </ContextMenuItem>
-          <ContextMenuItem inset disabled>
+          <ContextMenuItem
+            inset
+            disabled
+          >
             Forward
             <ContextMenuShortcut>⌘]</ContextMenuShortcut>
           </ContextMenuItem>

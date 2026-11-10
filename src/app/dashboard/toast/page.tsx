@@ -1,8 +1,8 @@
-'use client'
+"use client"
 
-import { Button } from '@/components/ui/button'
-import { ToastAction } from '@/components/ui/toast'
-import { useToast } from '@/components/ui/use-toast'
+import { Button } from "@/components/ui/button"
+import { ToastAction } from "@/components/ui/toast"
+import { useToast } from "@/components/ui/use-toast"
 
 export default function ToastPage() {
   const { toast } = useToast()
@@ -12,11 +12,11 @@ export default function ToastPage() {
         variant="outline"
         onClick={() => {
           toast({
-            title: 'Scheduled: Catch up ',
-            description: 'Friday, February 10, 2023 at 5:57 PM',
+            title: "Scheduled: Catch up ",
+            description: "Friday, February 10, 2023 at 5:57 PM",
             action: (
               <ToastAction altText="Goto schedule to undo">Undo</ToastAction>
-            ),
+            )
           })
         }}
       >
@@ -27,7 +27,7 @@ export default function ToastPage() {
         variant="outline"
         onClick={() => {
           toast({
-            description: 'Your message has been sent.',
+            description: "Your message has been sent."
           })
         }}
       >
@@ -38,9 +38,9 @@ export default function ToastPage() {
         variant="outline"
         onClick={() => {
           toast({
-            title: 'Uh oh! Something went wrong.',
-            description: 'There was a problem with your request.',
-            action: <ToastAction altText="Try again">Try again</ToastAction>,
+            title: "Uh oh! Something went wrong.",
+            description: "There was a problem with your request.",
+            action: <ToastAction altText="Try again">Try again</ToastAction>
           })
         }}
       >
@@ -51,10 +51,10 @@ export default function ToastPage() {
         variant="destructive"
         onClick={() => {
           toast({
-            variant: 'destructive',
-            title: 'Uh oh! Something went wrong.',
-            description: 'There was a problem with your request.',
-            action: <ToastAction altText="Try again">Try again</ToastAction>,
+            variant: "destructive",
+            title: "Uh oh! Something went wrong.",
+            description: "There was a problem with your request.",
+            action: <ToastAction altText="Try again">Try again</ToastAction>
           })
         }}
       >
@@ -65,10 +65,10 @@ export default function ToastPage() {
         variant="outline"
         onClick={() => {
           toast({
-            variant: 'success',
-            title: 'Scheduled: Catch up',
-            description: 'Friday, February 10, 2023 at 5:57 PM',
-            action: <ToastAction altText="Try again">Try again</ToastAction>,
+            variant: "success",
+            title: "Scheduled: Catch up",
+            description: "Friday, February 10, 2023 at 5:57 PM",
+            action: <ToastAction altText="Try again">Try again</ToastAction>
           })
         }}
       >

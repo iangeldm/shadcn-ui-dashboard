@@ -1,5 +1,5 @@
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
-import { RocketIcon } from '@radix-ui/react-icons'
+import { RocketIcon } from "@radix-ui/react-icons"
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert"
 
 export default function AlertPage() {
   return (

@@ -1,7 +1,7 @@
-'use client'
+"use client"
 
-import * as React from 'react'
-import { Slider } from '@/components/ui/slider'
+import * as React from "react"
+import { Slider } from "@/components/ui/slider"
 
 export default function SliderPage() {
   const [sliderValue, setSliderValue] = React.useState(0)
@@ -17,7 +17,7 @@ export default function SliderPage() {
         step={1}
       />
 
-      <span>Slider Values: {rangeValue.join(',')}</span>
+      <span>Slider Values: {rangeValue.join(",")}</span>
       <Slider
         defaultValue={rangeValue}
         onValueChange={setRangeValue}

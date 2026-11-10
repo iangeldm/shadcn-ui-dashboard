@@ -1,9 +1,8 @@
-'use client'
+"use client"
 
-import { useState, useEffect } from 'react'
-
-import { Progress } from '@/components/ui/progress'
-import { cn } from '@/lib/utils'
+import { useEffect, useState } from "react"
+import { Progress } from "@/components/ui/progress"
+import { cn } from "@/lib/utils"
 
 export default function ProgressPage() {
   const [progress, setProgress] = useState(0)
@@ -29,10 +28,10 @@ export default function ProgressPage() {
       <Progress
         value={progress}
         indicatorColor={cn(
-          progress < 25 && 'bg-red-500',
-          progress >= 25 && progress < 50 && 'bg-yellow-500',
-          progress >= 50 && progress < 75 && 'bg-green-500',
-          progress >= 75 && 'bg-blue-500'
+          progress < 25 && "bg-red-500",
+          progress >= 25 && progress < 50 && "bg-yellow-500",
+          progress >= 50 && progress < 75 && "bg-green-500",
+          progress >= 75 && "bg-blue-500"
         )}
       />
     </div>

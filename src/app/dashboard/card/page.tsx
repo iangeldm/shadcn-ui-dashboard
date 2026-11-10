@@ -1,21 +1,21 @@
-'use client'
+"use client"
 
-import { Button } from '@/components/ui/button'
+import { Label } from "@radix-ui/react-label"
+import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import { Input } from '@/components/ui/input'
-import { Label } from '@radix-ui/react-label'
+  CardTitle
+} from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
 
 export default function DialogPage() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-      {'123456789'.split('').map((item, index) => (
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+      {"123456789".split("").map((item, index) => (
         <Card key={index}>
           <CardHeader>
             <CardTitle>Card Title</CardTitle>
@@ -44,7 +44,10 @@ export default function DialogPage() {
             <div className="grid w-full items-center gap-4">
               <div className="flex flex-col space-y-1.5">
                 <Label htmlFor="name">Name</Label>
-                <Input id="name" placeholder="Name of your project" />
+                <Input
+                  id="name"
+                  placeholder="Name of your project"
+                />
               </div>
               <div className="flex flex-col space-y-1.5">
                 <Label htmlFor="framework">Framework</Label>

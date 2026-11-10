@@ -1,22 +1,22 @@
-import { Button } from '@/components/ui/button'
+import Image from "next/image"
+import { Button } from "@/components/ui/button"
 import {
   Card,
   CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
-} from '@/components/ui/card'
-import Image from 'next/image'
+  CardTitle
+} from "@/components/ui/card"
 
 const getData = async () => {
   await new Promise((resolve) => setTimeout(resolve, 3000))
-  return '1234567890'.split('')
+  return "1234567890".split("")
 }
 
 export default async function SkeletonPage() {
   const data = await getData()
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+    <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
       {data.map((item) => (
         <Card key={item}>
           <CardHeader className="flex-row">
@@ -25,7 +25,7 @@ export default async function SkeletonPage() {
               alt="Angel Manuel"
               width={40}
               height={40}
-              className="rounded-full mr-2 w-10 h-10"
+              className="mr-2 h-10 w-10 rounded-full"
             />
           </CardHeader>
 
