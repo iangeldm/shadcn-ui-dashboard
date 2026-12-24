@@ -19,8 +19,8 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu"
-import type { Payment } from "@/data/payments.data"
-import { paymentsTableFeatures } from "./table-features"
+import type { Payment } from "@/features/payments/data/payments.data"
+import { paymentsTableFeatures } from "../libs/table-features"
 
 const myCustomFilterFn: FilterFn<typeof paymentsTableFeatures, Payment> = (
   row,

@@ -130,18 +130,18 @@ export default function DashboardLayout({
       <div className="flex overflow-hidden bg-white pt-16 dark:bg-slate-950">
         <aside
           id="sidebar"
-          className="transition-width fixed left-0 top-0 z-20 hidden h-full w-64 flex-shrink-0 flex-col pt-16 duration-75 lg:flex"
+          className="transition-width fixed top-0 left-0 z-20 hidden h-full w-64 shrink-0 flex-col pt-16 duration-75 lg:flex"
           aria-label="Sidebar"
         >
           <div className="borderR relative flex min-h-0 flex-1 flex-col border-gray-200 bg-white pt-0 dark:border-gray-700 dark:bg-slate-950">
-            <div className="flex flex-1 flex-col overflow-y-auto pb-4 pt-5">
+            <div className="flex flex-1 flex-col overflow-y-auto pt-5 pb-4">
               <div className="flex-1 space-y-1 divide-y bg-white px-3 dark:bg-slate-950">
                 <ul className="space-y-2 pb-2">
                   {links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="group flex items-center rounded-lg p-2 text-base font-normal capitalize text-gray-900 hover:bg-gray-100 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800"
+                        className="group flex items-center rounded-lg p-2 text-base font-normal text-gray-900 capitalize hover:bg-gray-100 dark:bg-slate-950 dark:text-slate-300 dark:hover:bg-slate-800"
                       >
                         <span className="ml-3">{link.name}</span>
                       </Link>
@@ -158,19 +158,19 @@ export default function DashboardLayout({
         ></div>
         <div
           id="main-content"
-          className="relative h-full w-full overflow-y-auto bg-gray-50 dark:bg-black lg:ml-64"
+          className="relative h-full w-full overflow-y-auto bg-gray-50 lg:ml-64 dark:bg-black"
         >
           <main>
             <div className="px-4 pt-6">
               <div className="min-h-[calc(100vh-230px)] w-full">
-                <div className="rounded-lg bg-white p-4 shadow dark:bg-slate-950 sm:p-6 xl:p-8">
+                <div className="rounded-lg bg-white p-4 shadow-sm sm:p-6 xl:p-8 dark:bg-slate-950">
                   {children}
                 </div>
               </div>
             </div>
           </main>
 
-          <footer className="mx-4 my-6 rounded-lg bg-white p-4 shadow dark:bg-slate-950 md:flex md:items-center md:justify-between md:p-6 xl:p-8 print:hidden">
+          <footer className="mx-4 my-6 rounded-lg bg-white p-4 shadow-sm md:flex md:items-center md:justify-between md:p-6 xl:p-8 dark:bg-slate-950 print:hidden">
             <ul className="mb-6 flex flex-wrap items-center md:mb-0">
               <li>
                 <a

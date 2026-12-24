@@ -33,8 +33,8 @@ import {
   TableHeader,
   TableRow
 } from "@/components/ui/table"
-import { Payment } from "@/data/payments.data"
-import { paymentsTableFeatures } from "./table-features"
+import { Payment } from "@/features/payments/data/payments.data"
+import { paymentsTableFeatures } from "../libs/table-features"
 
 interface DataTableProps {
   columns: ColumnDef<typeof paymentsTableFeatures, Payment>[]
@@ -208,7 +208,7 @@ export function DataTable({ columns, data }: DataTableProps) {
         </Table>
 
         <div className="mx-2 flex items-center justify-between space-y-2 py-4">
-          <div className="flex-1 text-sm text-muted-foreground">
+          <div className="text-muted-foreground flex-1 text-sm">
             {table.getFilteredSelectedRowModel().rows.length} of{" "}
             {table.getFilteredRowModel().rows.length} row(s) selected.
           </div>

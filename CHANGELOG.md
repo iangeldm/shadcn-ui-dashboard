@@ -6,6 +6,14 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y l
 
 ## [Unreleased]
 
+### Changed
+
+- **Tailwind CSS 4** con `tw-animate-css` en lugar de `tailwindcss-animate`.
+- La tabla de pagos vive en `src/features/payments/`; identidad y SEO en `src/config/site.ts` (`SITE`).
+- README con la estructura común de todos los proyectos: logo, insignias, enlaces, qué es, stack, instalación, documentación, apoyo, licencia y autor.
+- CI con las acciones fijadas por SHA; plantillas de issues y de PR.
+- Dependencias a su última versión exacta. TypeScript sigue en 6.0 porque `typescript-eslint` aún no admite la 7.
+
 ## [0.2.0] — 2026-11-09
 
 Actualización a Node.js 26 (LTS), dependencias exactas y migración a Next.js 16, React 19, TanStack Table 9, React Day Picker 10 y Zod 4. Las páginas de la galería mantienen su comportamiento.

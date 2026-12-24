@@ -1,6 +1,6 @@
-import { Payment, payments } from "@/data/payments.data"
-import { columns } from "./columns"
-import { DataTable } from "./data-table"
+import { columns } from "@/features/payments/components/columns"
+import { DataTable } from "@/features/payments/components/data-table"
+import { Payment, payments } from "@/features/payments/data/payments.data"
 
 async function getData(): Promise<Payment[]> {
   return payments

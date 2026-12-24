@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Progress } from "@/components/ui/progress"
-import { cn } from "@/lib/utils"
+import { cn } from "@/libs/utils"
 
 export default function ProgressPage() {
   const [progress, setProgress] = useState(0)

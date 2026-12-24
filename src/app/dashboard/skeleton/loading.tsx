@@ -12,7 +12,7 @@ export default function Loading() {
             <Skeleton className="mr-2 h-10 w-10 rounded-full" />
           </CardHeader>
 
-          <div className="flex-grow flex-col p-5">
+          <div className="grow flex-col p-5">
             <Skeleton className="mb-2 h-4 w-1/2" />
             <Skeleton className="h-3 w-full" />
           </div>
