@@ -21,7 +21,7 @@ export default async function SkeletonPage() {
         <Card key={item}>
           <CardHeader className="flex-row">
             <Image
-              src="https://github.com/iangelmanuel.png"
+              src="https://github.com/iangeldm.png"
               alt="Angel Manuel"
               width={40}
               height={40}

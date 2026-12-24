@@ -4,7 +4,7 @@ export default function AvatarPage() {
   return (
     <div className="flex h-[500px] items-center justify-center">
       <Avatar>
-        <AvatarImage src="https://github.com/iangelmanuel.png" />
+        <AvatarImage src="https://github.com/iangeldm.png" />
         <AvatarFallback>CN</AvatarFallback>
       </Avatar>
 

@@ -120,7 +120,7 @@ export default function DashboardLayout({
             </div>
             <div className="flex items-center">
               <Avatar>
-                <AvatarImage src="https://github.com/iangelmanuel.png" />
+                <AvatarImage src="https://github.com/iangeldm.png" />
                 <AvatarFallback>CN</AvatarFallback>
               </Avatar>
             </div>
